@@ -21,15 +21,21 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.9
+      - name: Install XML checker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxml2-utils
 
       - name: Check manifest XML
         run: |
           echo "Checking AndroidManifest.xml"
           xmllint --noout app/src/main/AndroidManifest.xml
+          echo "Manifest XML is valid"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
 
       - name: Build APK
         run: gradle assembleDebug --stacktrace
